@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/raw/*
+data/interim/*
+data/processed/*
+
+# Keep directory structure
+!data/raw/.gitkeep
+!data/raw/paysim/.gitkeep
+!data/raw/ieee_cis/.gitkeep
+!data/raw/banksim/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Model artifacts
+models/*
+!models/transaction/.gitkeep
+!models/behaviour/.gitkeep
+!models/device/.gitkeep
+!models/network/.gitkeep
+!models/fusion/.gitkeep
+
+# Generated artifacts
+artifacts/*
+!artifacts/metrics/.gitkeep
+!artifacts/predictions/.gitkeep
+!artifacts/plots/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+data/transactions.db
+
+# local environment and personal data
+.venv-linux/
+__pycache__/
+data/transactions.db
+data/raw/
+data/sample_labeled_test.csv
+*.pdf
+PhonePe*.csv
+phonepe*results*.csv
+outputs/metrics/

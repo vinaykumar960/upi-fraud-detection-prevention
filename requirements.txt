@@ -1,0 +1,46 @@
+# Core data science
+numpy>=2.0,<3
+pandas>=3.0,<4
+scipy>=1.17,<2
+scikit-learn>=1.9,<2
+
+# Gradient boosting
+xgboost>=3.2,<4
+lightgbm>=4.7,<5
+catboost>=1.2,<2
+
+# Deep learning
+torch>=2.14,<3
+torchvision>=0.29,<1
+torchaudio>=2.11,<3
+
+# Graph learning
+torch-geometric>=2.8,<3
+
+# Configuration
+PyYAML>=6,<7
+python-dotenv>=1,<2
+
+# API
+fastapi>=0.141,<1
+uvicorn[standard]>=0.52,<1
+pydantic>=2.13,<3
+
+# Dashboard
+streamlit>=1.63,<2
+
+# Explainability
+shap>=0.51,<1
+
+# Visualization
+matplotlib>=3.11,<4
+seaborn>=0.13,<1
+
+# Utilities
+joblib>=1.6,<2
+tqdm>=4.70,<5
+pymupdf
+
+plotly
+
+networkx

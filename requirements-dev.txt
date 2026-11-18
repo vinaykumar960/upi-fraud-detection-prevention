@@ -1,0 +1,15 @@
+-r requirements.txt
+
+# Testing
+pytest>=9,<10
+pytest-cov>=7,<8
+
+# Formatting / linting
+black>=26,<27
+ruff>=0.16,<1
+
+# Notebooks
+jupyter>=1.1,<2
+ipykernel>=7,<8
+nbformat>=5.11,<6
+pytest

@@ -1,0 +1,616 @@
+/* =====================================================================
+   UPI FRAUD INTELLIGENCE — FUTURISTIC NEON CYBERSECURITY DESIGN SYSTEM
+   Dark Navy Midnight (#020B18), Neon Cyan (#00D9FF), Electric Blue (#168BFF)
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* --- Futuristic Neon Cyber Design Tokens --- */
+:root {
+    --bg-base: #020B18;
+    --bg-sidebar: #031426;
+    --bg-card: #061A2D;
+    --bg-card-secondary: #09223D;
+    --bg-hover: #0C2E4E;
+    
+    --border-subtle: rgba(0, 217, 255, 0.20);
+    --border-card: rgba(22, 139, 255, 0.28);
+    --border-focus: #00D9FF;
+    
+    --accent-cyan: #00D9FF;
+    --accent-blue: #168BFF;
+    --accent-purple: #A855F7;
+    --accent-green: #00F5A0;
+    --accent-mint: #00F5A0;
+    --accent-red: #FF4567;
+    --accent-amber: #FFB800;
+    
+    --text-primary: #F1F7FF;
+    --text-secondary: #9BB4D0;
+    --text-dim: #6482A3;
+    --text-muted: #436282;
+
+    --glow-cyan: 0 0 14px rgba(0, 217, 255, 0.35);
+    --glow-blue: 0 0 14px rgba(22, 139, 255, 0.35);
+    --glow-green: 0 0 14px rgba(0, 245, 160, 0.35);
+    --glow-red: 0 0 14px rgba(255, 69, 103, 0.35);
+    --glow-card: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 217, 255, 0.15);
+}
+
+/* --- Global Typography & Surface --- */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+}
+
+/* Monospace telemetry and numerical outputs */
+code, pre, .mono-val, .reason-code-tag, .glass-card-value, .agent-score {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Streamlit Base App Container */
+.stApp {
+    background-color: var(--bg-base);
+    background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 217, 255, 0.08), transparent 70%), radial-gradient(ellipse 60% 40% at 100% 50%, rgba(22, 139, 255, 0.05), transparent 60%);
+    color: var(--text-secondary);
+}
+
+/* Compact Scrollbar with Neon Thumb */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+    background: #0A2845;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+/* --- Futuristic Cyber Header Container --- */
+.header-container {
+    background: linear-gradient(135deg, rgba(6, 26, 45, 0.95) 0%, rgba(3, 20, 38, 0.95) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 217, 255, 0.2);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.header-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent-cyan) 50%, transparent 100%);
+}
+
+.header-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    margin-top: 5px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+/* --- Scope & Threat Badges --- */
+.scope-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 217, 255, 0.08);
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    color: var(--accent-cyan);
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.scope-pill.warning {
+    color: var(--accent-amber);
+    border-color: rgba(255, 184, 0, 0.45);
+    background: rgba(255, 184, 0, 0.08);
+}
+
+.scope-pill.success {
+    color: var(--accent-green);
+    border-color: rgba(0, 245, 160, 0.45);
+    background: rgba(0, 245, 160, 0.08);
+}
+
+.scope-pill.danger {
+    color: var(--accent-red);
+    border-color: rgba(255, 69, 103, 0.45);
+    background: rgba(255, 69, 103, 0.08);
+}
+
+.scope-pill.purple {
+    color: var(--accent-purple);
+    border-color: rgba(168, 85, 247, 0.45);
+    background: rgba(168, 85, 247, 0.08);
+}
+
+/* Pulsing Status Dot */
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+    display: inline-block;
+    box-shadow: 0 0 8px var(--accent-green);
+    animation: cyberPulse 2s infinite ease-in-out;
+}
+
+@keyframes cyberPulse {
+    0% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 4px var(--accent-green); }
+    50% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 12px var(--accent-green); }
+    100% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 4px var(--accent-green); }
+}
+
+.pulse-dot.amber {
+    background-color: var(--accent-amber);
+    box-shadow: 0 0 8px var(--accent-amber);
+}
+
+.pulse-dot.red {
+    background-color: var(--accent-red);
+    box-shadow: 0 0 8px var(--accent-red);
+}
+
+/* --- Glowing Glassmorphic Card Component --- */
+.glass-card {
+    background: linear-gradient(135deg, rgba(6, 26, 45, 0.85) 0%, rgba(4, 20, 36, 0.85) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 217, 255, 0.08);
+    backdrop-filter: blur(10px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(0, 217, 255, 0.45);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 16px rgba(0, 217, 255, 0.16), inset 0 0 0 1px rgba(0, 217, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.glass-card-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.glass-card-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.glass-card-sub {
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    margin-top: 5px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* --- Tri-State Decision Badges --- */
+.badge-normal {
+    background: rgba(0, 245, 160, 0.12);
+    border: 1px solid rgba(0, 245, 160, 0.45);
+    color: var(--accent-green);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 10px rgba(0, 245, 160, 0.2);
+}
+
+.badge-review {
+    background: rgba(255, 184, 0, 0.12);
+    border: 1px solid rgba(255, 184, 0, 0.5);
+    color: var(--accent-amber);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 10px rgba(255, 184, 0, 0.2);
+}
+
+.badge-block {
+    background: rgba(255, 69, 103, 0.14);
+    border: 1px solid rgba(255, 69, 103, 0.55);
+    color: var(--accent-red);
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 14px rgba(255, 69, 103, 0.3);
+}
+
+/* --- Specialist Agent Cards --- */
+.agent-card {
+    background: linear-gradient(135deg, rgba(6, 26, 45, 0.9) 0%, rgba(4, 20, 36, 0.9) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+.agent-card:hover {
+    border-color: rgba(0, 217, 255, 0.45);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 0 14px rgba(0, 217, 255, 0.15);
+}
+
+.agent-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+}
+
+.agent-card.tx::before { background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); }
+.agent-card.beh::before { background: var(--accent-purple); box-shadow: 0 0 8px var(--accent-purple); }
+.agent-card.dev::before { background: var(--accent-blue); box-shadow: 0 0 8px var(--accent-blue); }
+.agent-card.net::before { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+
+.agent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.agent-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.agent-score {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 6px 0;
+}
+
+/* --- Reason Code Tag --- */
+.reason-code-tag {
+    font-weight: 700;
+    font-size: 0.86rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.05em;
+    background: rgba(0, 217, 255, 0.10);
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    box-shadow: 0 0 8px rgba(0, 217, 255, 0.15);
+    display: inline-block;
+}
+
+/* --- Workflow Visualizer Nodes --- */
+.workflow-pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 16px 10px;
+    overflow-x: auto;
+    background: rgba(4, 20, 36, 0.6);
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+}
+
+.wf-node {
+    background: linear-gradient(135deg, #061A2D 0%, #09223D 100%);
+    border: 1px solid var(--border-card);
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+    min-width: 110px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+
+.wf-node:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 14px rgba(0, 217, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.wf-arrow {
+    color: var(--accent-cyan);
+    font-size: 1.1rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    text-shadow: 0 0 8px rgba(0, 217, 255, 0.6);
+}
+
+/* --- Callout Banners --- */
+.info-callout {
+    background: linear-gradient(135deg, rgba(6, 26, 45, 0.95) 0%, rgba(3, 20, 38, 0.95) 100%);
+    border-left: 4px solid var(--accent-cyan);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin: 12px 0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.warning-callout {
+    background: linear-gradient(135deg, rgba(30, 20, 8, 0.95) 0%, rgba(15, 10, 4, 0.95) 100%);
+    border-left: 4px solid var(--accent-amber);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 0.85rem;
+    color: #FFE6B3;
+    margin: 12px 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Sidebar Styling (Dark Navy #031426) --- */
+section[data-testid="stSidebar"] {
+    background-color: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stRadio"] > div {
+    gap: 5px;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(0, 217, 255, 0.12);
+    border-radius: 8px;
+    padding: 8px 14px !important;
+    transition: all 0.2s ease;
+    margin-bottom: 3px;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label:hover {
+    background-color: var(--bg-hover);
+    border-color: rgba(0, 217, 255, 0.35);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.15);
+}
+
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label[data-checked="true"] {
+    background: linear-gradient(90deg, rgba(0, 217, 255, 0.15) 0%, rgba(6, 26, 45, 0.9) 100%) !important;
+    border-left: 3px solid var(--accent-cyan) !important;
+    border-color: rgba(0, 217, 255, 0.5) !important;
+    box-shadow: 0 0 14px rgba(0, 217, 255, 0.2) !important;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stRadio"] label p {
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+}
+
+/* --- Streamlit Buttons (Futuristic Neon Style) --- */
+div[data-testid="stButton"] > button {
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    letter-spacing: 0.02em !important;
+    padding: 7px 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Primary Button Styling */
+div[data-testid="stButton"] > button[kind="primary"] {
+    background: linear-gradient(135deg, #00D9FF 0%, #168BFF 100%) !important;
+    color: #020B18 !important;
+    border: none !important;
+    font-weight: 700 !important;
+    box-shadow: 0 0 14px rgba(0, 217, 255, 0.35) !important;
+}
+
+div[data-testid="stButton"] > button[kind="primary"]:hover {
+    box-shadow: 0 0 22px rgba(0, 217, 255, 0.65) !important;
+    transform: translateY(-1px);
+}
+
+/* Secondary Button Styling */
+div[data-testid="stButton"] > button[kind="secondary"] {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+div[data-testid="stButton"] > button[kind="secondary"]:hover {
+    background-color: var(--bg-hover) !important;
+    border-color: var(--accent-cyan) !important;
+    color: var(--accent-cyan) !important;
+    box-shadow: 0 0 14px rgba(0, 217, 255, 0.3) !important;
+}
+
+/* Download Button Styling */
+div[data-testid="stDownloadButton"] > button {
+    background: linear-gradient(135deg, rgba(0, 245, 160, 0.15) 0%, rgba(6, 26, 45, 0.9) 100%) !important;
+    color: var(--accent-green) !important;
+    border: 1px solid rgba(0, 245, 160, 0.45) !important;
+    border-radius: 7px !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    box-shadow: 0 0 10px rgba(0, 245, 160, 0.15) !important;
+}
+
+div[data-testid="stDownloadButton"] > button:hover {
+    box-shadow: 0 0 16px rgba(0, 245, 160, 0.4) !important;
+    border-color: var(--accent-green) !important;
+    color: #ffffff !important;
+}
+
+/* --- Streamlit Input Overrides --- */
+div[data-baseweb="input"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 7px !important;
+}
+
+div[data-baseweb="input"]:focus-within {
+    border-color: var(--accent-cyan) !important;
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3) !important;
+}
+
+div[data-baseweb="select"] > div {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 7px !important;
+}
+
+/* --- Streamlit Tabs --- */
+button[data-baseweb="tab"] {
+    font-weight: 600 !important;
+    font-size: 0.86rem !important;
+    color: var(--text-secondary) !important;
+    border-bottom: 2px solid transparent !important;
+    padding-bottom: 10px !important;
+}
+
+button[data-baseweb="tab"]:hover {
+    color: var(--text-primary) !important;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--accent-cyan) !important;
+    border-bottom: 2px solid var(--accent-cyan) !important;
+    text-shadow: 0 0 8px rgba(0, 217, 255, 0.4);
+}
+
+/* --- Streamlit Tables --- */
+div[data-testid="stTable"] table {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 8px !important;
+}
+
+div[data-testid="stTable"] th {
+    background-color: var(--bg-sidebar) !important;
+    color: var(--accent-cyan) !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+div[data-testid="stTable"] td {
+    color: var(--text-secondary) !important;
+    font-size: 0.82rem !important;
+    border-bottom: 1px solid rgba(0, 217, 255, 0.1) !important;
+}
+
+/* --- Right-Rail Threat Intelligence Panel --- */
+.alert-panel {
+    background: linear-gradient(135deg, rgba(6, 26, 45, 0.95) 0%, rgba(3, 20, 38, 0.95) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 18px;
+    height: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 217, 255, 0.1);
+}
+
+.alert-panel-header {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+}
+
+.alert-item {
+    background: rgba(4, 20, 36, 0.8);
+    border: 1px solid var(--border-card);
+    border-radius: 7px;
+    padding: 11px 13px;
+    margin-bottom: 9px;
+    font-size: 0.80rem;
+    line-height: 1.5;
+    transition: all 0.18s ease;
+}
+
+.alert-item:hover {
+    border-color: rgba(0, 217, 255, 0.4);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.15);
+}
+
+.alert-item.critical {
+    border-left: 3px solid var(--accent-red);
+    box-shadow: inset 3px 0 8px rgba(255, 69, 103, 0.15);
+}
+
+.alert-item.review {
+    border-left: 3px solid var(--accent-amber);
+    box-shadow: inset 3px 0 8px rgba(255, 184, 0, 0.15);
+}
+
+.alert-item.normal {
+    border-left: 3px solid var(--accent-green);
+    box-shadow: inset 3px 0 8px rgba(0, 245, 160, 0.15);
+}
