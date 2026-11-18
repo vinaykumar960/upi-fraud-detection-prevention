@@ -72,3 +72,5 @@ data/sample_labeled_test.csv
 PhonePe*.csv
 phonepe*results*.csv
 outputs/metrics/
+
+project_artifacts.*
