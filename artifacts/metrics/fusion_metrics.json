@@ -1,0 +1,154 @@
+{
+  "model_type": "LogisticRegression",
+  "features": [
+    "transaction_risk",
+    "behaviour_risk",
+    "device_risk",
+    "network_risk"
+  ],
+  "parameters": {
+    "C": 0.1,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "class_weight": "balanced",
+    "max_iter": 1000,
+    "random_state": 42,
+    "tuned_threshold": 0.91
+  },
+  "train_partition": {
+    "start_step": 522,
+    "end_step": 580,
+    "rows": 119876,
+    "fraud_count": 632,
+    "train_f1_tuned": 0.40134680134680134
+  },
+  "validation_fold_metrics": {
+    "pr_auc": 0.3983351041227873,
+    "roc_auc": 0.951997204793444,
+    "precision": 0.28391472868217055,
+    "recall": 0.548689138576779,
+    "f1": 0.37420178799489145,
+    "threshold": 0.91,
+    "confusion_matrix": {
+      "tn": 69984,
+      "fp": 739,
+      "fn": 241,
+      "tp": 293
+    },
+    "probability_distribution": {
+      "min": 8.794878259223357e-06,
+      "max": 0.9513294691476843,
+      "mean": 0.19864832397553872,
+      "std": 0.2777713581884726,
+      "p10": 1.0997621522719362e-05,
+      "p25": 1.2159996594973579e-05,
+      "p50": 1.3934861591870184e-05,
+      "p75": 0.34878400669281057,
+      "p90": 0.7528810812888653,
+      "p99": 0.922200110139403
+    },
+    "inference_time": {
+      "total_seconds": 0.0029489200005627936,
+      "rows_per_second": 24163761.643720683,
+      "latency_per_row_ms": 4.138428506059466e-05
+    },
+    "rows": 71257,
+    "fraud_count": 534,
+    "fraud_rate": 0.007494000589415776,
+    "coefficients": {
+      "transaction_risk": 15.421518450933405,
+      "behaviour_risk": 0.41079607903026283,
+      "device_risk": 0.7438550174122116,
+      "network_risk": -6.893573486692132,
+      "intercept": -9.827260680123064
+    }
+  },
+  "validation_fold_metrics_th50": {
+    "pr_auc": 0.3983351041227873,
+    "roc_auc": 0.951997204793444,
+    "precision": 0.052854122621564484,
+    "recall": 0.8895131086142322,
+    "f1": 0.09977943493330532,
+    "threshold": 0.5,
+    "confusion_matrix": {
+      "tn": 62211,
+      "fp": 8512,
+      "fn": 59,
+      "tp": 475
+    },
+    "probability_distribution": {
+      "min": 8.794878259223357e-06,
+      "max": 0.9513294691476843,
+      "mean": 0.19864832397553872,
+      "std": 0.2777713581884726,
+      "p10": 1.0997621522719362e-05,
+      "p25": 1.2159996594973579e-05,
+      "p50": 1.3934861591870184e-05,
+      "p75": 0.34878400669281057,
+      "p90": 0.7528810812888653,
+      "p99": 0.922200110139403
+    },
+    "inference_time": {
+      "total_seconds": 0.0027359350006008754,
+      "rows_per_second": 26044843.895907722,
+      "latency_per_row_ms": 3.8395315556378676e-05
+    },
+    "rows": 71257,
+    "fraud_count": 534,
+    "fraud_rate": 0.007494000589415776,
+    "coefficients": {
+      "transaction_risk": 15.421518450933405,
+      "behaviour_risk": 0.41079607903026283,
+      "device_risk": 0.7438550174122116,
+      "network_risk": -6.893573486692132,
+      "intercept": -9.827260680123064
+    }
+  },
+  "full_validation_partition_metrics": {
+    "pr_auc": 0.3497698508764099,
+    "roc_auc": 0.9501883174419001,
+    "precision": 0.31352785145888595,
+    "recall": 0.5068610634648371,
+    "f1": 0.38741396263520156,
+    "threshold": 0.91,
+    "confusion_matrix": {
+      "tn": 188673,
+      "fp": 1294,
+      "fn": 575,
+      "tp": 591
+    },
+    "probability_distribution": {
+      "min": 8.084606275712542e-06,
+      "max": 0.9513294691476843,
+      "mean": 0.19507361437975734,
+      "std": 0.2754992769957927,
+      "p10": 1.0553803778392579e-05,
+      "p25": 1.1623813752428355e-05,
+      "p50": 1.3477771320848485e-05,
+      "p75": 0.34385679265414526,
+      "p90": 0.7020944614477743,
+      "p99": 0.9092931707428373
+    },
+    "inference_time": {
+      "total_seconds": 0.0307174040008249,
+      "rows_per_second": 6222303.160607818,
+      "latency_per_row_ms": 0.00016071219517731054
+    },
+    "rows": 191133,
+    "fraud_count": 1166,
+    "fraud_rate": 0.006100464074754229,
+    "coefficients": {
+      "transaction_risk": 15.421518450933405,
+      "behaviour_risk": 0.41079607903026283,
+      "device_risk": 0.7438550174122116,
+      "network_risk": -6.893573486692132,
+      "intercept": -9.827260680123064
+    }
+  },
+  "test_partition_isolation": {
+    "max_step_evaluated": 631,
+    "test_partition_locked": true,
+    "test_partition_start_step": 632,
+    "test_partition_rows_accessed": 0
+  }
+}

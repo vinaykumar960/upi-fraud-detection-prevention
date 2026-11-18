@@ -1,0 +1,24 @@
+{
+  "agent": "network",
+  "model": "GraphSAGE",
+  "dataset": "PaySim",
+  "history_window": 24,
+  "train_end": 520,
+  "validation_end": 631,
+  "threshold": 0.4799999999999999,
+  "validation": {
+    "pr_auc": 0.11606726042982767,
+    "roc_auc": 0.9322314049586776,
+    "precision": 0.04310344827586207,
+    "recall": 0.4166666666666667,
+    "f1": 0.078125
+  },
+  "test": {
+    "pr_auc": 0.03481251345105122,
+    "roc_auc": 0.7993511940003947,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "training_time_seconds": 4.438969850540161
+}
