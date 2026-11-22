@@ -38,22 +38,22 @@ def render_executive_dashboard() -> None:
 
     # Model metrics
     pm = metrics_data.get("calibrated_probability_metrics", {})
-    pr_auc = float(pm.get("pr_auc", 0.383756))
-    roc_auc = float(pm.get("roc_auc", 0.925978))
-    brier_score = float(pm.get("brier_score", 0.012008))
-    log_loss = float(pm.get("log_loss", 0.051339))
+    pr_auc = float(pm.get("pr_auc", 0.3976))
+    roc_auc = float(pm.get("roc_auc", 0.9376))
+    brier_score = float(pm.get("brier_score", 0.0117))
+    log_loss = float(pm.get("log_loss", 0.0493))
 
     # System-level actionable alert metrics (REVIEW + BLOCK)
     sys_metrics = metrics_data.get("system_level_fraud_detection", {})
-    precision = float(sys_metrics.get("precision", 0.214165))
-    recall = float(sys_metrics.get("recall", 0.507188))
-    f1_score_val = float(sys_metrics.get("f1", 0.301162))
-    alert_vol = int(sys_metrics.get("alert_volume", 2965))
-    alert_pct = float(sys_metrics.get("alert_percentage", 3.314108))
-    tp = int(sys_metrics.get("tp", 635))
-    fp = int(sys_metrics.get("fp", 2330))
-    tn = int(sys_metrics.get("tn", 85884))
-    fn = int(sys_metrics.get("fn", 617))
+    precision = float(sys_metrics.get("precision", 0.2863))
+    recall = float(sys_metrics.get("recall", 0.4712))
+    f1_score_val = float(sys_metrics.get("f1", 0.3562))
+    alert_vol = int(sys_metrics.get("alert_volume", 2061))
+    alert_pct = float(sys_metrics.get("alert_percentage", 2.30))
+    tp = int(sys_metrics.get("tp", 590))
+    fp = int(sys_metrics.get("fp", 1471))
+    tn = int(sys_metrics.get("tn", 86743))
+    fn = int(sys_metrics.get("fn", 662))
 
     # Decision states breakdown
     dec_states = metrics_data.get("decision_states", {})
@@ -61,17 +61,17 @@ def render_executive_dashboard() -> None:
     review_data = dec_states.get("REVIEW", {})
     block_data = dec_states.get("BLOCK", {})
 
-    normal_tx = int(normal_data.get("transactions", 86501))
-    review_tx = int(review_data.get("transactions", 2208))
-    block_tx = int(block_data.get("transactions", 757))
+    normal_tx = int(normal_data.get("transactions", 87405))
+    review_tx = int(review_data.get("transactions", 770))
+    block_tx = int(block_data.get("transactions", 1291))
 
-    normal_pct = float(normal_data.get("percentage", 96.69))
-    review_pct = float(review_data.get("percentage", 2.47))
-    block_pct = float(block_data.get("percentage", 0.85))
+    normal_pct = float(normal_data.get("percentage", 97.70))
+    review_pct = float(review_data.get("percentage", 0.86))
+    block_pct = float(block_data.get("percentage", 1.44))
 
-    normal_frauds = int(normal_data.get("fraud_count", 617))
-    review_frauds = int(review_data.get("fraud_count", 160))
-    block_frauds = int(block_data.get("fraud_count", 475))
+    normal_frauds = int(normal_data.get("fraud_count", 662))
+    review_frauds = int(review_data.get("fraud_count", 104))
+    block_frauds = int(block_data.get("fraud_count", 486))
 
     # -----------------------------------------------------------------
     # Layout: Center Main Dashboard (70%) + Right Threat Intel Panel (30%)
@@ -214,7 +214,7 @@ def render_executive_dashboard() -> None:
 
         st.caption(
             "📌 <b>Pipeline Evaluation Context:</b> Metrics reflect the full integrated Multi-Agent Pipeline (Level-1 Logistic Fusion + Platt Calibration) on the quarantined PaySim test partition (Steps 632–743, 89,466 transactions). "
-            "In isolation, the standalone Level-0 Transaction Agent achieves PR-AUC 0.4079 and ROC-AUC 0.9252. See <i>Page 6: Model Information & Governance</i> for standalone per-agent metrics."
+            "In isolation, the standalone Level-0 Transaction Agent achieves PR-AUC 0.4424 and ROC-AUC 0.9383. See <i>Page 6: Model Information & Governance</i> for standalone per-agent metrics."
         )
 
         st.markdown("---")
@@ -417,8 +417,8 @@ def render_executive_dashboard() -> None:
             "4. Network Agent (GraphSAGE)",
             "★ Integrated Multi-Agent Pipeline",
         ]
-        pr_auc_values = [0.4079, 0.3198, 0.1812, 0.0365, 0.3838]
-        roc_auc_values = [0.9252, 0.8987, 0.7605, 0.7917, 0.9260]
+        pr_auc_values = [0.4424, 0.0137, 0.0311, 0.0497, 0.3976]
+        roc_auc_values = [0.9383, 0.3719, 0.5582, 0.6386, 0.9376]
 
         perf_fig = go.Figure()
         perf_fig.add_trace(

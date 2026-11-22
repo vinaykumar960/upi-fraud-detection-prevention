@@ -176,7 +176,7 @@ The repository features an executive dark cybersecurity/fintech-style dashboard 
 
 ```powershell
 # Run the dashboard locally
-streamlit run streamlit_app/app.py
+streamlit run redesigned_dashboard/app.py
 ```
 *Access in browser at:* `http://localhost:8501`
 
@@ -185,17 +185,17 @@ streamlit run streamlit_app/app.py
    - Visual 7-step process stepper illustrating data flow from Transaction Agent to Decision Engine.
    - Distinct labels confirming the session as an **Offline PaySim Test Evaluation (Steps 632–743)**.
 2. **Tab 1 — Executive & Analytics Overview:**
-   - 6 KPI glassmorphism cards: Total Evaluated ($89,466$), Fraud Cases ($1,252$), System Recall ($50.72\%$), Precision ($21.42\%$), PR-AUC ($0.3838$), and False Positive Rate ($2.64\%$).
-   - Interactive Plotly Donut Chart showing traffic distribution across `NORMAL` ($96.69\%$), `REVIEW` ($2.47\%$), and `BLOCK` ($0.85\%$).
+   - 6 KPI glassmorphism cards: Total Evaluated ($89,466$), Fraud Cases ($1,252$), System Recall ($47.12\%$), Precision ($28.63\%$), PR-AUC ($0.3976$), and False Positive Rate ($1.67\%$).
+   - Interactive Plotly Donut Chart showing traffic distribution across `NORMAL` ($97.70\%$), `REVIEW` ($0.86\%$), and `BLOCK` ($1.44\%$).
    - State-wise fraud capture and precision enrichment analysis.
 3. **Tab 2 — Model Performance & Calibration:**
-   - Metric cards for PR-AUC ($0.3838$), ROC-AUC ($0.9260$), Brier Score ($0.0120$), and Log Loss ($0.0513$).
+   - Metric cards for PR-AUC ($0.3976$), ROC-AUC ($0.9376$), Brier Score ($0.0117$), and Log Loss ($0.0493$).
    - **Generalization Comparison Table:** Directly compares held-out validation metrics (steps 581–631) against final test results (steps 632–743).
    - Comparative bar chart of mean agent risk scores on genuine vs. fraud transactions.
    - Reliability calibration table verifying empirical fraud rates across probability deciles.
 4. **Tab 3 — Decision Engine & Thresholds:**
    - Three policy tier cards: `NORMAL` ($p < 0.0900$, green), `REVIEW` ($0.0900 \le p < 0.1520$, amber), and `BLOCK` ($p \ge 0.1520$, red).
-   - Operational confusion matrix ($635$ True Positives, $2,330$ False Positives, $85,884$ True Negatives, $617$ False Negatives).
+   - Operational confusion matrix ($590$ True Positives, $1,471$ False Positives, $86,743$ True Negatives, $662$ False Negatives).
 5. **Tab 4 — Single Transaction Risk Gauge & Transaction Explorer:**
    - **Interactive Plotly Circular Gauge:** Calibrated from $0\%$ to $30\%$, clearly marked with color-coded threshold zones.
    - **Prominent Calibrated Score Display:** Prominently highlights the final calibrated fraud probability in both decimal and percentage: e.g., **`0.1360 (13.60%)`**.
@@ -221,34 +221,34 @@ All metrics documented below are extracted directly from authoritative evaluatio
 ### 5.2 Decision Engine Tri-State Allocation
 | Decision Tier | Transactions | % of Total | Frauds Captured | Genuine Accounts | State Precision | Operational Policy |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`NORMAL`** | 86,501 | 96.69% | 617 (Missed) | 85,884 | 0.71% | Auto-Approved without friction |
-| **`REVIEW`** | 2,208 | 2.47% | 160 | 2,048 | 7.25% | Step-Up 2FA / OTP Challenge |
-| **`BLOCK`** | 757 | 0.85% | 475 | 282 | 62.75% | High-confidence Auto-Decline |
+| **`NORMAL`** | 87,405 | 97.70% | 662 (Missed) | 86,743 | 0.76% | Auto-Approved without friction |
+| **`REVIEW`** | 770 | 0.86% | 104 | 666 | 13.51% | Step-Up 2FA / OTP Challenge |
+| **`BLOCK`** | 1,291 | 1.44% | 486 | 805 | 37.65% | High-confidence Auto-Decline |
 | **Total Test Set** | **89,466** | **100.00%** | **1,252** | **88,214** | **1.40%** | **Complete Test Partition** |
 
 ### 5.3 System-Level Intervention Metrics (REVIEW + BLOCK)
 | Metric | Value | Technical & Operational Significance |
 | :--- | :---: | :--- |
-| **True Positives (TP)** | **635** | Frauds caught ($160$ in `REVIEW` + $475$ in `BLOCK`) |
-| **False Positives (FP)** | **2,330** | Genuine transactions challenged ($2,048$ in `REVIEW` + $282$ in `BLOCK`) |
-| **True Negatives (TN)** | **85,884** | Genuine transactions approved without friction |
-| **False Negatives (FN)** | **617** | Frauds missed in the `NORMAL` tier |
-| **System Precision** | **21.42%** | $635 / (635 + 2,330)$ — **15.3× enrichment** over the $1.40\%$ base rate |
-| **System Recall** | **50.72%** | $635 / 1,252$ — over half of all fraud attempts intercepted |
-| **System F1 Score** | **0.3012** | Harmonic mean of precision and recall |
-| **False Positive Rate (FPR)** | **2.64%** | $2,330 / 88,214$ — minimal customer friction rate |
-| **Total Alert Volume** | **2,965** | **3.31%** total operational workload |
+| **True Positives (TP)** | **590** | Frauds caught ($104$ in `REVIEW` + $486$ in `BLOCK`) |
+| **False Positives (FP)** | **1,471** | Genuine transactions challenged ($666$ in `REVIEW` + $805$ in `BLOCK`) |
+| **True Negatives (TN)** | **86,743** | Genuine transactions approved without friction |
+| **False Negatives (FN)** | **662** | Frauds missed in the `NORMAL` tier |
+| **System Precision** | **28.63%** | $590 / (590 + 1,471)$ — **20.5× enrichment** over the $1.40\%$ base rate |
+| **System Recall** | **47.12%** | $590 / 1,252$ — nearly half of all fraud attempts intercepted |
+| **System F1 Score** | **0.3562** | Harmonic mean of precision and recall |
+| **False Positive Rate (FPR)** | **1.67%** | $1,471 / 88,214$ — minimal customer friction rate |
+| **Total Alert Volume** | **2,061** | **2.30%** total operational workload |
 
 ### 5.4 Progression from Agents to Calibrated Fusion
 | Component | Partition Evaluated | PR-AUC | ROC-AUC | Precision | Recall | F1 Score |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Transaction Agent (XGBoost)** | PaySim Final Test (Steps 632–743) | 0.4079 | 0.9252 | 66.00% | 34.42% | 0.4525 |
-| **Behaviour Agent (GRU)** | BankSim Benchmark Hold-Out* | 0.3198 | 0.8987 | 5.75% | 76.65% | 0.3577 |
-| **Device & Context (Hybrid)** | IEEE-CIS Benchmark Hold-Out* | 0.1812 | 0.7605 | 25.38% | 21.86% | 0.2349 |
-| **Network Agent (GraphSAGE)** | PaySim Final Test (Steps 632–743) | 0.0365 | 0.7917 | — | — | — |
+| **Transaction Agent (XGBoost)** | PaySim Final Test (Steps 632–743) | 0.4424 | 0.9383 | — | — | — |
+| **Behaviour Agent (GRU)** | PaySim Final Test (Steps 632–743) | 0.0137 | 0.3719 | — | — | — |
+| **Device & Context (Hybrid)** | PaySim Final Test (Steps 632–743) | 0.0311 | 0.5582 | — | — | — |
+| **Network Agent (GraphSAGE)** | PaySim Final Test (Steps 632–743) | 0.0497 | 0.6386 | — | — | — |
 | **Fusion Meta-Learner (Raw)** | PaySim Held-Out Val (Steps 581–631) | 0.4077 | 0.9397 | 30.84% | 50.94% | 0.3842 |
 | **Platt Calibrated System** | PaySim Held-Out Val (Steps 581–631) | 0.4077 | 0.9397 | 30.84% | 50.94% | 0.3842 |
-| **Full System (Intervention)** | **PaySim Final Test (Steps 632–743)** | **0.3838** | **0.9260** | **21.42%** | **50.72%** | **0.3012** |
+| **Full System (Intervention)** | **PaySim Final Test (Steps 632–743)** | **0.3976** | **0.9376** | **28.63%** | **47.12%** | **0.3562** |
 
 *\*Note: The Behaviour Agent and Device Agent were trained and benchmarked standalone on BankSim and IEEE-CIS benchmark datasets respectively. Their feature extractors produce bounded risk signals ($0.0 \le s \le 1.0$) consumed alongside Transaction and Network agent scores by the Fusion Meta-Learner during the unified PaySim evaluation pipeline.*
 
@@ -335,7 +335,7 @@ Multi-Agent-UPI-Fraud-Detection-Prevention/
 
 ---
 
-## 8. Installation & Quick Start
+## 8. How to Run
 
 ### Prerequisites
 - **Operating System:** Windows 10/11, macOS, or Linux
@@ -344,8 +344,8 @@ Multi-Agent-UPI-Fraud-Detection-Prevention/
 
 ### 1. Clone the Repository
 ```powershell
-git clone https://github.com/vinay-s-14/UPI-Fraud-Detection-Prevention.git
-cd UPI-Fraud-Detection-Prevention
+git clone https://github.com/vinaykumar960/upi-fraud-detection-prevention.git
+cd upi-fraud-detection-prevention
 ```
 
 ### 2. Set Up a Virtual Environment
@@ -369,7 +369,7 @@ pip install plotly
 ### 4. Launch the Interactive Dashboard
 The repository includes all precomputed evaluation artifacts and predictions. **You do not need to retrain models to view the complete system**:
 ```powershell
-streamlit run streamlit_app/app.py
+streamlit run redesigned_dashboard/app.py
 ```
 Open your web browser at: **`http://localhost:8501`**
 

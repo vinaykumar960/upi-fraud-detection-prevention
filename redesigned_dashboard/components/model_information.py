@@ -62,7 +62,7 @@ def render_model_information_page() -> None:
                     • <b>Evaluation Partition:</b> Quarantined PaySim Test Split (Steps 632–743, 89,466 transactions)<br>
                     • <b>Feature Scope:</b> 12 tabular features including raw/log transaction amount, categorical payment types, and cyclic hour encodings (sin/cos).<br>
                     • <b>Leakage Exclusion:</b> PaySim balance fields and account names are explicitly quarantined to prevent artificial simulation artifacts.<br>
-                    • <b>Standalone Test Performance:</b> PR-AUC: <code>0.4079</code> | ROC-AUC: <code>0.9252</code> | Precision: <code>66.00%</code> | Recall: <code>34.42%</code> (Level-0 isolated XGBoost model).
+                    • <b>Standalone Test Performance:</b> PR-AUC: <code>0.4424</code> | ROC-AUC: <code>0.9383</code> (Level-0 isolated XGBoost model).
                 </div>
             </div>
             """,
@@ -79,7 +79,7 @@ def render_model_information_page() -> None:
                     • <b>Feature Scope:</b> 59 contextual features derived from IEEE-CIS Fraud Detection benchmark, including client hardware, session telemetry, and circadian access hour markers.<br>
                     • <b>Ensemble Formulation:</b><br>
                     <code>device_risk = 0.70 &times; Risk_XGB + 0.30 &times; Anomaly_iForest</code><br>
-                    • <b>Benchmark Performance:</b> PR-AUC: <code>0.1812</code> | ROC-AUC: <code>0.7605</code> | F1: <code>0.2349</code>.
+                    • <b>Benchmark Performance:</b> PR-AUC: <code>0.0311</code> | ROC-AUC: <code>0.5582</code>.
                 </div>
             </div>
             """,
@@ -96,7 +96,7 @@ def render_model_information_page() -> None:
                     • <b>Evaluation Partition:</b> PaySim Sequential Histories (Steps 632–743, 5-step rolling window)<br>
                     • <b>Feature Scope:</b> Rolling sequential user transaction histories (sequence length = 5, 11 features per step: amount, log-amount, time delta, burst counts in 1h/24h, rolling mean amount, std dev, z-score).<br>
                     • <b>Role:</b> Detects sudden velocity bursts and statistical divergence from personal baselines.<br>
-                    • <b>Benchmark Performance:</b> PR-AUC: <code>0.3198</code> | ROC-AUC: <code>0.8987</code> | Recall: <code>76.65%</code>.
+                    • <b>Benchmark Performance:</b> PR-AUC: <code>0.0137</code> | ROC-AUC: <code>0.3719</code>.
                 </div>
             </div>
             """,
@@ -112,7 +112,7 @@ def render_model_information_page() -> None:
                     • <b>Evaluation Partition:</b> PaySim Dynamic Bipartite Graph Partition<br>
                     • <b>Feature Scope:</b> Dynamic bipartite transaction graphs (Originator &rarr; Destination) with temporal snapshot slicing (history_window=24, step_stride=72), node degrees, and neighbor aggregation.<br>
                     • <b>Role:</b> Uncovers cyclic money-laundering rings and fan-in/fan-out mule clusters.<br>
-                    • <b>Test Performance:</b> PR-AUC: <code>0.0365</code> | ROC-AUC: <code>0.7917</code>.
+                    • <b>Test Performance:</b> PR-AUC: <code>0.0497</code> | ROC-AUC: <code>0.6386</code>.
                 </div>
             </div>
             """,
@@ -138,7 +138,7 @@ def render_model_information_page() -> None:
                     $$z = -9.3907 + 14.3944 \\cdot s_{\\text{tx}} + 0.4547 \\cdot s_{\\text{beh}} + 0.1562 \\cdot s_{\\text{dev}} - 2.7577 \\cdot s_{\\text{net}}$$<br>
                     $$\\text{fusion\\_risk} = \\sigma(z) = \\frac{1}{1 + e^{-z}}$$<br>
                     • <b>Integrated Pipeline Performance (Steps 632–743):</b><br>
-                    PR-AUC: <code>0.3838</code> | ROC-AUC: <code>0.9260</code> | Recall: <code>50.72%</code> | Precision: <code>21.42%</code> | Alert Rate: <code>3.31%</code> (2,965 alerts on 89,466 test transactions).<br>
+                    PR-AUC: <code>0.3976</code> | ROC-AUC: <code>0.9376</code> | Recall: <code>47.12%</code> | Precision: <code>28.63%</code> | Alert Rate: <code>2.30%</code> (2,061 alerts on 89,466 test transactions).<br>
                     • <b>Leakage Control Measures:</b> Raw PaySim attributes are strictly forbidden to prevent meta-level shortcuts.
                 </div>
             </div>
@@ -200,8 +200,8 @@ def render_model_information_page() -> None:
 
     # Authoritative expected hashes pinned in artifacts/metrics/final_test_metrics.json
     expected_hashes = {
-        "calibrated_fusion_model.joblib": "ed39e42e6aa9634ad80128089be009b4bcd66fb83563023cb14753d37ef0dbc8",
-        "decision_config.json": "8421191b0ec929e2b8e40cfe7278c99b1cc74249b11b94c3522a9b53bb51b507",
+        "calibrated_fusion_model.joblib": "9339a4c90171c00b234792a8d06f411cba68b56df0f317c3a47e2cd4db42a6e1",
+        "decision_config.json": "49363530597d957d75877f80cd480d0e9b28734c9d7b19d69554b5460781c0eb",
         "behaviour_scaler.joblib": "77ed933d8247053bc645a688070864693c87b1c79916f885b7da9d287d774f0a",
         "device_feature_transformer.joblib": "35b32d9054b9c2ac5cc5abf56dece61ed4d8d80590d49167ff593dc042d3eabb",
     }
