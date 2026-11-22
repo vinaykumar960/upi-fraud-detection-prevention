@@ -1,0 +1,7 @@
+{
+  "review_threshold": 0.09,
+  "block_threshold": 0.152,
+  "version": "1.0.0",
+  "calibrated_model_source": "models/fusion/calibrated_fusion_model.joblib",
+  "selection_methodology": "Empirical trade-off optimization on chronological training fold (steps 522-580). Block threshold set at 0.1520 to maximize training-fold F1 score (0.4422). Review threshold set at 0.0900 based on the measurable precision/alert-volume trade-off elbow."
+}

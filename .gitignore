@@ -30,13 +30,6 @@ data/processed/*
 !data/interim/.gitkeep
 !data/processed/.gitkeep
 
-# Model artifacts
-models/*
-!models/transaction/.gitkeep
-!models/behaviour/.gitkeep
-!models/device/.gitkeep
-!models/network/.gitkeep
-!models/fusion/.gitkeep
 
 # Generated artifacts
 artifacts/*
